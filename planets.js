@@ -1,0 +1,243 @@
+// COORDINATE SYSTEM:
+// Scale: ~1 unit ≈ 30 parsecs. Galaxy radius ~500 units (~15,000 pc).
+// Trantor is near but not at galactic center: ~60 units from origin (canon: "as close as human habitability allows").
+// Terminus: opposite side of galaxy from Siwenna, extreme periphery ~490 units from center.
+// Kalgan: 7000 pc from Terminus, ~3000 pc from Trantor → ~230 units from Trantor toward Terminus side.
+// Neotrantor (Delicass): only 3 parsecs (~0.1 units) from Trantor — essentially touching, offset slightly.
+// Anacreon: 8 pc (~0.27 units) from Terminus — cluster just beside Terminus.
+// Smyrno: 50 pc (~1.7 units) from Terminus — Anacreon Province cluster.
+// Siwenna (Normannic Sector): described as "limit of Empire influence" on opposite side from Terminus — deep periphery, Empire side ~400 units from center.
+// Gaia: Sayshell Sector, ~10 pc from Sayshell. Sayshell is periphery but not extreme — ~350 units.
+// Synnax: "Blue Drift, Trailing Arm" — periphery arm, different direction from Terminus.
+// Comporellon: Sirius Sector — Sol-area periphery, on Spacer-region side.
+// Aurora: Tau Ceti (near Sol) — Spacer region, same general area as Comporellon/Earth.
+// Earth (Sol): Spacer periphery, near Aurora/Comporellon cluster. Lost/radioactive.
+// Helicon: Arcturus Sector — one of few planets there, periphery.
+
+const PLANETS = [
+  {
+    id: 'trantor', name: 'Trantor',
+    zone: 'Near Galactic Core', color: '#f0cc66', size: 10,
+    // Near core but offset — Asimov retconned from "center" to "as close as human habitability allows"
+    gx: 55, gy: 0, gz: 30,
+    meta: 'Ecumenopolis · Capital of the Galactic Empire',
+    desc: 'A planet-wide city of 45 billion inhabitants, fed by 20 agricultural worlds. Near the galactic core — as close as human life can tolerate. The administrative heart of the Empire for twelve millennia.',
+    books: [
+      { title: 'Foundation', text: 'Hari Seldon arrives at Trantor to present psychohistory to the Commission of Public Safety. His trial ends with exile to Terminus — the founding moment. We see Trantor at its zenith: infinite corridors, bureaucratic palaces, the Library of Trantor.' },
+      { title: 'Foundation and Empire', text: 'Trantor is sacked by rebel forces around 260 FE, forcing the Imperial family to flee to nearby Neotrantor. Its fall — long predicted by Seldon\'s equations — marks the point of no return for the Empire. The Great Library alone survives intact.' },
+      { title: 'Second Foundation', text: 'Arkady Darell visits the ruins of Trantor, now called Hame by the farming communities that replaced the city-dwellers. The Second Foundation is hidden here — in the ruins of the greatest library ever built.' },
+    ]
+  },
+  {
+    id: 'neotrantor', name: 'Neotrantor',
+    zone: 'Near Galactic Core', color: '#f0cc66', size: 5,
+    // Only 3 parsecs (~0.1 units) from Trantor. Practically next door. Slightly offset for visibility.
+    gx: 57, gy: 1, gz: 22,
+    meta: 'Post-Imperial Capital · Originally Delicass · 3 parsecs from Trantor',
+    desc: 'Originally named Delicass, this small agricultural world was literally Trantor\'s nearest neighbor — 3 parsecs away. When Trantor was sacked, the Imperial family fled here. It ruled over only 20 worlds.',
+    books: [
+      { title: 'Foundation and Empire', text: 'Bayta, Toran, Ebling Mis, and the Mule visit the Imperial court at Neotrantor. The Emperor Dagobert IX is a figurehead; his son Dagobert X tries to force Bayta into marriage. The Mule kills the crown prince, and the party departs the pathetic remnant of galactic authority. The contrast with Trantor\'s described glory is devastating.' },
+    ]
+  },
+  {
+    id: 'terminus', name: 'Terminus',
+    zone: 'Outer Rim — Extreme Periphery', color: '#44dd88', size: 7,
+    // Opposite side of galaxy from Siwenna. ~490 units from center. "Farthest planet from galactic center."
+    gx: -460, gy: 2, gz: 180,
+    meta: 'Scientific Colony · Base of the First Foundation · Farthest planet from galactic center',
+    desc: 'Resource-poor frontier world at the galaxy\'s very edge. Isolated star, almost no metals, almost no stars visible in the sky. Deliberately chosen by Seldon for its defenselessness — forcing the Foundation to rely on intellect over force.',
+    books: [
+      { title: 'Foundation', text: 'The Encyclopedia Foundation establishes itself here. Salvor Hardin recognizes the true mission is not an encyclopedia but survival — and uses religion-coated technology to outmaneuver the Four Kingdoms. Terminus is the board on which Seldon\'s game is played.' },
+      { title: 'Foundation and Empire', text: 'Terminus faces the Imperial general Bel Riose — the one general who could have destroyed the Foundation by sheer military force. Only the Empire\'s internal decay saves it. The Mule ultimately conquers Terminus, breaking the Seldon Plan.' },
+      { title: 'Second Foundation', text: 'Terminus is the false target. The Second Foundationers engineer events so Terminus appears to be the Second Foundation\'s location, protecting the real secret. Ebling Mis dies here before revealing what he found.' },
+      { title: 'Foundation\'s Edge', text: 'Trevize, exiled from Terminus by Mayor Branno, begins his search for Earth and Gaia. Terminus now governs a Federation of planets — a success far beyond Seldon\'s original projections.' },
+    ]
+  },
+  {
+    id: 'kalgan', name: 'Kalgan',
+    zone: 'Mid-Galaxy — Foundation Side', color: '#4488ff', size: 6,
+    // Canon: "50 parsecs inward from Terminus" AND "~3,000 parsecs from Trantor"
+    // 50 pc inward = ~1.7 units closer to center than Terminus. BUT also 3000 pc from Trantor.
+    // Galaxy radius ~15000 pc, Trantor ~2000 pc from center → Kalgan is ~3000 pc from Trantor
+    // = ~5000 pc from center. Terminus is ~15000 pc from center.
+    // So Kalgan is ~10000 pc from Terminus — "50 parsecs inward" must mean 50 pc above/offset in the arm,
+    // not 50 pc along the radius. Place it at ~1/3 from Terminus toward center.
+    gx: -315, gy: 2, gz: 130,
+    meta: 'Pleasure World · ~10,000 parsecs from center · ~3,000 parsecs from Trantor',
+    desc: 'Semi-tropical resort world turned military capital. Located roughly 2/3 of the way between Trantor and Terminus. The Mule made it the capital of his Union of Worlds after conquering the Foundation.',
+    books: [
+      { title: 'Foundation and Empire', text: 'The Mule establishes Kalgan as his base of operations after conquering much of the galaxy. Its pleasure districts mask his growing military machine. Bayta and Toran Darell pass through here in their search for the Second Foundation.' },
+      { title: 'Second Foundation', text: 'Stettin, the First Citizen of the Union of Kalgan, launches a war against the Foundation — not knowing he is a pawn in the Second Foundation\'s deeper game. His defeat ends the last serious non-Mule military threat to the Plan.' },
+    ]
+  },
+  {
+    id: 'siwenna', name: 'Siwenna',
+    zone: 'Outer Rim — Empire Side (Opposite Terminus)', color: '#4488ff', size: 5,
+    // Canon: Terminus "lay on the edge of the Galaxy that was OPPOSITE the planet Siwenna"
+    // = Siwenna is also on the periphery, but the FAR side of the galaxy from Terminus.
+    // NOT inner galaxy — it's outer rim, Empire's far edge, roughly diametrically opposite.
+    gx: 380, gy: 1, gz: -240,
+    meta: 'Normannic Sector Capital · Outer Rim · Diametrically opposite Terminus',
+    desc: 'Capital of the Normannic Sector — once one of the Empire\'s richest worlds, on the galaxy\'s opposite rim from Terminus. The text states it "lay on the edge of the Galaxy opposite the planet Siwenna." A symbol of Imperial overreach and self-destruction.',
+    books: [
+      { title: 'Foundation and Empire', text: 'General Bel Riose uses Siwenna as his base for the campaign against the Foundation. The old Patrician Onum Barr tells the story of Siwenna\'s destruction — how Imperial forces massacred its people after a rebellion that never really happened. After Riose\'s recall, Siwenna becomes the first Imperial province to transfer directly to Foundation control.' },
+    ]
+  },
+  {
+    id: 'anacreon', name: 'Anacreon',
+    zone: 'Outer Rim — Four Kingdoms', color: '#44dd88', size: 5,
+    // 8 parsecs from Terminus (~0.27 units). Essentially right next to Terminus.
+    gx: -468, gy: -1, gz: 175,
+    meta: 'Feudal Kingdom · 8 parsecs from Terminus · Four Kingdoms',
+    desc: 'The closest major world to Terminus — only 8 parsecs away. Capital of the Anacreon Province, which fragmented from the Empire. The most aggressive of the Four Kingdoms, it saw the Foundation as easy prey.',
+    books: [
+      { title: 'Foundation', text: 'Anacreon is Terminus\'s primary military threat in the Salvor Hardin era. Its Prince Regent Wienis orchestrates a plan to seize Foundation nuclear technology. Hardin\'s gambit — making Anacreon\'s entire religious establishment dependent on Foundation-supplied "miracles" — causes the military to stand down and the priests to depose Wienis. The first Crisis resolved by wit, not war.' },
+    ]
+  },
+  {
+    id: 'smyrno', name: 'Smyrno',
+    zone: 'Outer Rim — Four Kingdoms', color: '#44dd88', size: 4,
+    // Canon: "a little less than 50 parsecs from Terminus" — in the Anacreon Province cluster.
+    // 50 pc ≈ 1.7 units on map — essentially the same spot as Anacreon on galactic scale.
+    gx: -455, gy: 2, gz: 200,
+    meta: 'Trade Kingdom · 50 parsecs from Terminus · Four Kingdoms · Hober Mallow\'s homeworld',
+    desc: 'Hot, dry world where people live underground. Part of the Anacreon Province cluster, ~50 parsecs from Terminus. Birthplace of the great trader Hober Mallow. Rooms smell of sulphur.',
+    books: [
+      { title: 'Foundation', text: 'One of the Four Kingdoms drawn into Foundation orbit through trader diplomacy. Hober Mallow, born on Smyrno, masterminds the economic strategy that makes the Foundation invulnerable by making its enemies dependent on Foundation technology. The economic net cannot be cut without collapsing the economy of every world it touches.' },
+    ]
+  },
+  {
+    id: 'konom', name: 'Konom',
+    zone: 'Outer Rim — Four Kingdoms', color: '#44dd88', size: 4,
+    // Four Kingdoms cluster, near Terminus/Anacreon
+    gx: -472, gy: -2, gz: 162,
+    meta: 'Regional Kingdom · Anacreon Province · Four Kingdoms',
+    desc: 'Third of the Four Kingdoms, part of the Anacreon Province cluster surrounding Terminus.',
+    books: [
+      { title: 'Foundation', text: 'Part of the Four Kingdoms configuration that defined the Foundation\'s first geopolitical crisis. Seldon\'s vault message confirms what Hardin intuited: the Four Kingdoms were never an existential threat — only a test of whether the Foundation would survive by wit rather than war.' },
+    ]
+  },
+  {
+    id: 'daribow', name: 'Daribow',
+    zone: 'Outer Rim — Four Kingdoms', color: '#44dd88', size: 4,
+    // Fourth Kingdom, Anacreon Province cluster
+    gx: -462, gy: 2, gz: 195,
+    meta: 'Regional Kingdom · Anacreon Province · Four Kingdoms',
+    desc: 'Fourth of the Kingdoms in the Anacreon Province cluster surrounding Terminus. Part of the ring of minor powers that tested the Foundation in its first century.',
+    books: [
+      { title: 'Foundation', text: 'The fourth node in the Four Kingdoms configuration. Its existence validates Seldon\'s prediction that the Foundation would survive its first major Crisis through political rather than military means.' },
+    ]
+  },
+  {
+    id: 'korell', name: 'Korell',
+    zone: 'Mid-Periphery — Foundation Side', color: '#44dd88', size: 5,
+    // "Located after the Whassalian Rift (relative to Terminus)" — further from Terminus than Four Kingdoms but still periphery. ~350 units from center, Foundation-side.
+    gx: -340, gy: 2, gz: 240,
+    meta: 'Republic of Korell · Beyond the Whassalian Rift from Terminus',
+    desc: 'Capital of an independent republic of worlds, located beyond the Whassalian Rift from Terminus. Its Commdor resisted Foundation influence — until economic dependency made resistance futile.',
+    books: [
+      { title: 'Foundation', text: 'Hober Mallow\'s mission to Korell is the pivot of "The Merchant Princes." He discovers Imperial support behind Korell\'s resistance, and chooses not to respond with force or religion — instead flooding the planet with Foundation technology. When Korell attacks, its own population rises against the war because their appliances stop working. The purest expression of economic determinism in the series.' },
+    ]
+  },
+  {
+    id: 'askone', name: 'Askone',
+    zone: 'Mid-Periphery — Foundation Side', color: '#44dd88', size: 4,
+    // Near Glyptal IV, Galactic Periphery, Foundation-influenced zone
+    gx: -300, gy: 2, gz: 280,
+    meta: 'Isolationist World · Near Glyptal IV · Galactic Periphery',
+    desc: 'World with strong religious prohibitions against atomic technology, near Glyptal IV in the galactic periphery. Its Grand Masters refused Foundation trade goods until personal corruption provided an opening.',
+    books: [
+      { title: 'Foundation', text: 'Trader Linmar Ponyets uses an alchemical transmutation device — technically not "atomic" — to bribe Grand Master Pherl personally, then films the transaction. Blackmail succeeds where commerce failed. A darkly funny demonstration that human corruption is universal regardless of religious conviction.' },
+    ]
+  },
+  {
+    id: 'sayshell', name: 'Sayshell',
+    zone: 'Periphery — Sayshell Sector', color: '#44dd88', size: 4,
+    // Sayshell Sector. Gaia is 10 parsecs from Sayshell. Sayshell itself is periphery. Placing in a distinct sector, different arm from Terminus.
+    gx: 120, gy: -2, gz: -380,
+    meta: 'Sayshell Sector Capital · Gateway to Gaia · ~10 parsecs from Gaia',
+    desc: 'Capital of the Sayshell Sector — culturally distinct, independent-minded world distrustful of the Foundation. Ancient legends connect it to Gaia. It lies roughly 10 parsecs from Gaia itself.',
+    books: [
+      { title: 'Foundation\'s Edge', text: 'Trevize and Pelorat stop here while searching for Earth. Sayshell has ancient legends connecting it to Gaia. Local suspicion of the Foundation is palpable. It\'s here Trevize begins to suspect that something far older than the Foundations is steering galactic history from the shadows.' },
+    ]
+  },
+  {
+    id: 'gaia', name: 'Gaia',
+    zone: 'Sayshell Sector — Hidden', color: '#cc88ff', size: 7,
+    // ~10 parsecs from Sayshell, in Sayshell Sector. Hidden from most star charts.
+    gx: 118, gy: -1, gz: -370,
+    meta: 'Collective Consciousness · Sayshell Sector · ~10 parsecs from Sayshell',
+    desc: 'A planet that IS a single organism. Every stone, stream, microbe, animal, and human participates in a unified mind called Gaia. The model for Galaxia. Hidden from all but the most detailed star charts.',
+    books: [
+      { title: 'Foundation\'s Edge', text: 'The climax of the novel. Trevize chooses Gaia\'s path — Galaxia — over the Second Foundation\'s psychohistorical route or the First Foundation\'s technological route. The choice is instinctive, not rational. Gaia\'s spokesperson Dom explains that Galaxia would make galaxy-wide catastrophe impossible: no mind would harm the whole because every mind IS the whole.' },
+      { title: 'Foundation and Earth', text: 'Bliss, a Gaian, accompanies Trevize on his search for Earth. Her perspective — experiencing all of Gaia\'s consciousness simultaneously — is radically alien to Trevize\'s individualism. Their debates define the book\'s philosophical core: is individual identity worth preserving if collective bliss is possible?' },
+    ]
+  },
+  {
+    id: 'synnax', name: 'Synnax',
+    zone: 'Periphery — Trailing Arm', color: '#44dd88', size: 4,
+    // "Blue Drift, Trailing Arm of the Galaxy" — a different spiral arm from Terminus. Periphery but distinct direction.
+    gx: -200, gy: 2, gz: -380,
+    meta: 'Agricultural World · Blue Drift · Trailing Arm · Gaal Dornick\'s homeworld',
+    desc: 'Agricultural world in the Trailing Arm of the galaxy, in a stellar region called the Blue Drift. Birthplace of Gaal Dornick. Travel to Trantor is expensive due to its position relative to the galactic center.',
+    books: [
+      { title: 'Foundation', text: 'Dornick leaves Synnax as a young prodigy summoned to Trantor by Hari Seldon. His fresh eyes — seeing Trantor\'s immensity for the first time, then witnessing Seldon\'s trial — serve as the reader\'s entry point. Synnax is deliberately ordinary: the galaxy\'s future is shaped by someone from nowhere.' },
+    ]
+  },
+  {
+    id: 'helicon', name: 'Helicon',
+    zone: 'Periphery — Arcturus Sector', color: '#44dd88', size: 4,
+    // Arcturus Sector — one of the few known planets there. Periphery but different sector from Terminus.
+    gx: 80, gy: -1, gz: -420,
+    meta: 'Arcturus Sector · Hari Seldon\'s Homeworld',
+    desc: 'One of few known planets in the Arcturus Sector. Small population, not particularly rich. Known for martial arts ("Twisting"). Birthplace of Hari Seldon, creator of psychohistory.',
+    books: [
+      { title: 'Foundation', text: 'Referenced as Seldon\'s origin. The man who mathematically modeled the fate of trillions came from a world most people in the Empire had never heard of. Another expression of Asimov\'s theme — the periphery as the true engine of history.' },
+    ]
+  },
+  {
+    id: 'comporellon', name: 'Comporellon',
+    zone: 'Sirius Sector — Spacer Region', color: '#cc88ff', size: 4,
+    // Comporellon is in the Sirius Sector — originally named Baleyworld, then Benbally World. Orbits Epsilon Eridani. Near Sol/Earth region.
+    gx: 360, gy: 2, gz: 260,
+    meta: 'Epsilon Eridani System · Sirius Sector · Originally Baleyworld',
+    desc: 'Orbits the star known today as Epsilon Eridani. Originally named Baleyworld, settled by Earthpeople. Bitterly cold, deeply conservative. Part of the Sirius Sector — near Earth\'s region of the galaxy.',
+    books: [
+      { title: 'Foundation and Earth', text: 'Trevize, Pelorat, and Bliss stop at Comporellon during the search for Earth. Its inhabitants have racial memories linking them to the Spacer era and speak of Earth with taboo reverence. Officials attempt to detain the travelers. One of the strongest clues that Earth\'s location has been deliberately suppressed — not merely forgotten.' },
+    ]
+  },
+  {
+    id: 'aurora', name: 'Aurora',
+    zone: 'Spacer Region — Tau Ceti', color: '#cc88ff', size: 5,
+    // Tau Ceti system — 3.7 parsecs from Earth (Sol). Near Sol region of galaxy. Placing close to Earth/Comporellon cluster.
+    gx: 390, gy: 3, gz: 290,
+    meta: 'Tau Ceti System · 3.7 parsecs from Earth · First Spacer World',
+    desc: 'First world settled by the Spacers, in the Tau Ceti system — only 3.7 parsecs from Earth. Most powerful of the fifty Spacer worlds. Its decline predated the Empire by millennia.',
+    books: [
+      { title: 'Foundation and Earth', text: 'Aurora\'s ruins are visited during the search for Earth. Its legacy — the Three Laws of Robotics, the philosophical framework of human-robot coexistence — haunts the entire Foundation universe. R. Daneel Olivaw originates from the Auroran civilization and has guided humanity for twenty thousand years.' },
+    ]
+  },
+  {
+    id: 'solaria', name: 'Solaria',
+    zone: 'Spacer Region', color: '#cc88ff', size: 5,
+    // Solaria: 2 parsecs from Nexon. Spacer region, but placed a bit further from the Sol cluster.
+    gx: 400, gy: 2, gz: 310,
+    meta: 'Spacer World · Last of the Fifty · Post-Human Evolution',
+    desc: 'Last of the fifty Spacer worlds to be colonized. Extreme isolationism: residents interacted only by hologram, population deliberately kept to thousands. Residents evolved hermaphroditic transevolution.',
+    books: [
+      { title: 'Foundation and Earth', text: 'Trevize visits what appears to be a surviving Solarian — and encounters a being who considers any offworlder an object to be eliminated or used. The horror of Solaria is not aggression but complete indifference: its inhabitants have evolved so far from humanity that concepts of rights, cooperation, and morality are simply inapplicable.' },
+    ]
+  },
+  {
+    id: 'earth', name: 'Earth',
+    zone: 'Unknown — Sol System — Deliberately Erased', color: '#ff5544', size: 7,
+    // Sol system — same region as Aurora (Tau Ceti), Comporellon (Epsilon Eridani). Near Spacer cluster but coordinates suppressed.
+    gx: 375, gy: -2, gz: 275,
+    meta: 'Sol System · Origin World · Radioactive · Location Erased from All Records',
+    desc: 'The radioactive cradle of humanity. Its location was systematically removed from all Imperial records. Most of the galaxy has forgotten it existed. The star Sol is remembered only as one of several candidates for humanity\'s origin.',
+    books: [
+      { title: 'Foundation\'s Edge', text: 'Golan Trevize is sent from Terminus — officially exiled, actually on a secret mission — to find Earth. The premise: something has been guiding human history even before Seldon. Earth is the key to identifying that force.' },
+      { title: 'Foundation and Earth', text: 'The entire book is a quest for Earth. Every stop reveals more suppression. When Trevize finally reaches it, Earth is radioactive and largely dead, inhabited only by R. Daneel Olivaw — a robot twenty thousand years old, managing humanity from a base on the Moon. The revelation is staggering: the Seldon Plan itself is a sub-plan within Daneel\'s vastly longer project.' },
+    ]
+  },
+];
