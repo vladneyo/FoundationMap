@@ -318,7 +318,10 @@
       // Minimise z1 => derivative = 0 => ry = atan2(gx, -gz)
       // z1 = gx*sin(ry) + gz*cos(ry) — мінімум при ry = atan2(-gx, -gz)
       const spinToFront = Math.atan2(-p.gx, -p.gz);
-      targetRotY = spinToFront;
+      // Offset spinToFront to the nearest equivalent angle to current rotY,
+      // so the lerp always takes the shortest arc regardless of accumulated spin.
+      const diff = ((spinToFront - rotY) % (Math.PI * 2) + Math.PI * 3) % (Math.PI * 2) - Math.PI;
+      targetRotY = rotY + diff;
       targetRotX = 0.28;
       targetScale = 1.5;
 
