@@ -19,6 +19,9 @@
 // Euterpe: Spacer tourist world — rainforests. Named for the Muse of music.
 // Elsevere: Spacer planetoid — early settlement (~2500 AD), caste society of 30,000.
 // Inferno: Spacer world — ecological crisis forced Spacer-Settler merger (~5030s).
+// Hesperus: Smallest Spacer world, furthest from Earth. Settled from Faunus. "Mother Earth" + Robots and Empire.
+// Faunus: Parent colony of Hesperus. "Mother Earth."
+// Pallas: Spacer world known for dyed facial hair. The Robots of Dawn.
 // Haven: Independent Traders — extreme periphery, lone red dwarf, "trailing off into intergalactic vacuum."
 // Tazenda: ~1/3 from periphery to center — oligarchy of 27 worlds, false "Star's End."
 // Rossem: Near Tazenda — frozen wasteland, former Imperial prison.
@@ -320,6 +323,40 @@ const PLANETS = [
     desc: 'A Spacer world that suffered catastrophic ecological deterioration. Unable to maintain their world alone, the Spacers of Inferno accepted Settler help — leading to the only known merger of Spacer and Settler cultures. Site of the "New Law Robots" experiment.',
     books: [
       { title: 'Caliban', text: 'Inferno\'s ecological crisis forces its Spacers to abandon cherished cultural norms. The creation of "No Law" and "New Law" robots — challenging the Three Laws themselves — represents the most radical social experiment in the Spacer worlds. By the 5030s, Spacer and Settler communities had merged into a single culture.' },
+    ]
+  },
+  {
+    id: 'hesperus', name: 'Hesperus',
+    zone: 'Spacer World', color: '#ee8844', size: 3,
+    // Smallest Spacer world and the furthest from Earth. Settled from Faunus. "Mother Earth" + Robots and Empire.
+    gx: 340, gy: 6, gz: 320,
+    meta: 'Spacer World · Smallest · Furthest from Earth · Settled from Faunus',
+    desc: 'The smallest of the fifty Spacer worlds and the one furthest from Earth. Colonized by Spacers from the planet Faunus. Named after Hesperos, the Greek personification of the evening star (Venus). Vasilia Aliena — daughter of Han Fastolfe — awaited her father\'s death here.',
+    books: [
+      { title: 'Mother Earth', text: 'The Aurorans call a gathering on Hesperus to unite the Outer Worlds against Earth. As the latest Spacer world settled from Faunus, it represents the furthest reach of Spacer expansion — and the furthest point of human civilization from its origin.' },
+      { title: 'Robots and Empire', text: 'Vasilia Fastolfe lives on Hesperus after breaking with her father. Her presence here — on the most remote Spacer world — symbolizes the depth of her rejection of Aurora and everything her father stood for.' },
+    ]
+  },
+  {
+    id: 'faunus', name: 'Faunus',
+    zone: 'Spacer World', color: '#ee8844', size: 3,
+    // Parent colony of Hesperus. Between Earth cluster and Hesperus.
+    gx: 345, gy: 3, gz: 310,
+    meta: 'Spacer World · Parent Colony of Hesperus',
+    desc: 'A Spacer world that served as the parent colony for Hesperus — the most remote of the fifty worlds. Named after the Roman god of the wild. One of the later Spacer colonies, positioned between the core Spacer worlds and the outermost settlement at Hesperus.',
+    books: [
+      { title: 'Mother Earth', text: 'Referenced as the origin colony from which Hesperus was settled. Faunus represents the penultimate stage of Spacer expansion — the launching point for humanity\'s furthest pre-Imperial reach into the galaxy.' },
+    ]
+  },
+  {
+    id: 'pallas', name: 'Pallas',
+    zone: 'Spacer World', color: '#ee8844', size: 3,
+    // Spacer world known for dyed facial hair. The Robots of Dawn.
+    gx: 370, gy: -6, gz: 305,
+    meta: 'Spacer World · Named for Pallas Athena · Distinctive Customs',
+    desc: 'A Spacer world infamous among other Spacers for its custom of dyeing facial hair in vivid colors. Named after Pallas, an epithet of the Greek goddess Athena. Santirix Gremionis of Aurora loathed the Pallasian practice.',
+    books: [
+      { title: 'The Robots of Dawn', text: 'Pallas is referenced when Gremionis expresses his distaste for their custom of dyed facial hair — a small detail that reveals how even within the culturally homogeneous Spacer civilization, individual worlds developed distinct and sometimes ridiculed traditions.' },
     ]
   },
   // ═══════════════════════════════════════════════════════════════════
