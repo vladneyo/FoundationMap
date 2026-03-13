@@ -13,6 +13,16 @@
 // Aurora: Tau Ceti (near Sol) — Spacer region, same general area as Comporellon/Earth.
 // Earth (Sol): Spacer periphery, near Aurora/Comporellon cluster. Lost/radioactive.
 // Helicon: Arcturus Sector — one of few planets there, periphery.
+// Melpomenia: 19th Spacer world — dead, near-vacuum atmosphere. Part of Spacer sphere around Earth.
+// Alpha: Alpha Centauri system — 1.3 parsecs from Earth. Terraformed ocean world, "New Earth."
+// Nexon: 2 parsecs from Solaria — parent colony of Solaria, closest Spacer world pair.
+// Euterpe: Spacer tourist world — rainforests. Named for the Muse of music.
+// Elsevere: Spacer planetoid — early settlement (~2500 AD), caste society of 30,000.
+// Inferno: Spacer world — ecological crisis forced Spacer-Settler merger (~5030s).
+// Haven: Independent Traders — extreme periphery, lone red dwarf, "trailing off into intergalactic vacuum."
+// Tazenda: ~1/3 from periphery to center — oligarchy of 27 worlds, false "Star's End."
+// Rossem: Near Tazenda — frozen wasteland, former Imperial prison.
+// Wanda: Empire side — Bel Riose's military staging world during Foundation campaign.
 
 const PLANETS = [
   {
@@ -197,7 +207,7 @@ const PLANETS = [
   },
   {
     id: 'comporellon', name: 'Comporellon',
-    zone: 'Sirius Sector — Spacer Region', color: '#cc88ff', size: 4,
+    zone: 'Spacer World — Sirius Sector', color: '#ee8844', size: 4,
     // Comporellon is in the Sirius Sector — originally named Baleyworld, then Benbally World. Orbits Epsilon Eridani. Near Sol/Earth region.
     gx: 360, gy: 2, gz: 260,
     meta: 'Epsilon Eridani System · Sirius Sector · Originally Baleyworld',
@@ -208,7 +218,7 @@ const PLANETS = [
   },
   {
     id: 'aurora', name: 'Aurora',
-    zone: 'Spacer Region — Tau Ceti', color: '#cc88ff', size: 5,
+    zone: 'Spacer World — Tau Ceti', color: '#ee8844', size: 5,
     // Tau Ceti system — 3.7 parsecs from Earth (Sol). Near Sol region of galaxy. Placing close to Earth/Comporellon cluster.
     gx: 390, gy: 3, gz: 290,
     meta: 'Tau Ceti System · 3.7 parsecs from Earth · First Spacer World',
@@ -219,7 +229,7 @@ const PLANETS = [
   },
   {
     id: 'solaria', name: 'Solaria',
-    zone: 'Spacer Region', color: '#cc88ff', size: 5,
+    zone: 'Spacer World', color: '#ee8844', size: 5,
     // Solaria: 2 parsecs from Nexon. Spacer region, but placed a bit further from the Sol cluster.
     gx: 400, gy: 2, gz: 310,
     meta: 'Spacer World · Last of the Fifty · Post-Human Evolution',
@@ -238,6 +248,127 @@ const PLANETS = [
     books: [
       { title: 'Foundation\'s Edge', text: 'Golan Trevize is sent from Terminus — officially exiled, actually on a secret mission — to find Earth. The premise: something has been guiding human history even before Seldon. Earth is the key to identifying that force.' },
       { title: 'Foundation and Earth', text: 'The entire book is a quest for Earth. Every stop reveals more suppression. When Trevize finally reaches it, Earth is radioactive and largely dead, inhabited only by R. Daneel Olivaw — a robot twenty thousand years old, managing humanity from a base on the Moon. The revelation is staggering: the Seldon Plan itself is a sub-plan within Daneel\'s vastly longer project.' },
+    ]
+  },
+  // ═══════════════════════════════════════════════════════════════════
+  // SPACER WORLDS (additional)
+  // The 50 Spacer worlds form a rough sphere around Earth/Sol.
+  // Aurora (1st), Melpomenia (19th), Solaria (50th/last).
+  // Coordinates clustered near Earth (375, -2, 275) with spread for visibility.
+  // ═══════════════════════════════════════════════════════════════════
+  {
+    id: 'melpomenia', name: 'Melpomenia',
+    zone: 'Spacer World', color: '#ee8844', size: 4,
+    // 19th Spacer world. Dead world with near-vacuum atmosphere. Contains Hall of the Worlds listing all 50 Spacer planets.
+    gx: 350, gy: -5, gz: 300,
+    meta: 'Spacer World #19 · Dead World · Hall of the Worlds',
+    desc: 'Nineteenth of the fifty Spacer worlds. Its atmosphere reduced to a few thousandths of normal pressure, rendering it virtually uninhabitable. Contains the Hall of the Worlds — a monument listing the names and coordinates of all fifty Spacer planets. The only surviving life is a carbon-dioxide-feeding moss.',
+    books: [
+      { title: 'Foundation and Earth', text: 'Trevize, Pelorat, and Bliss visit Melpomenia wearing space suits. In the Hall of the Worlds they find a plaque listing all fifty Spacer worlds with coordinates. They plot these on the ship\'s map — the worlds form a rough sphere — and deduce Earth must be near the center. The moss nearly kills them: it feeds on CO₂ leaking from their suit seals and must be blasted off before they can leave.' },
+    ]
+  },
+  {
+    id: 'alpha', name: 'Alpha',
+    zone: 'Spacer Region — Alpha Centauri', color: '#cc88ff', size: 4,
+    // Alpha Centauri system — only 4.2 light-years (~1.3 parsecs) from Sol. Essentially next to Earth.
+    gx: 373, gy: 0, gz: 278,
+    meta: 'Alpha Centauri System · 1.3 parsecs from Earth · Terraformed Ocean World',
+    desc: 'A planet orbiting Alpha Centauri A, only 1.3 parsecs from Earth. The Empire terraformed it as a refuge for Earth\'s population after radioactive contamination, but the project was abandoned. Covered almost entirely by water with a single 15,000 km² island. Inhabitants call it "New Earth."',
+    books: [
+      { title: 'Foundation and Earth', text: 'Trevize arrives expecting Earth but finds Alpha instead — the Spacer coordinate sphere\'s center pointed here, not Sol. The Alphans live simply on their lone island, fishing and farming. They seem friendly but attempt to infect the crew with a disease. Trevize escapes and corrects course for the actual Solar System nearby.' },
+    ]
+  },
+  {
+    id: 'nexon', name: 'Nexon',
+    zone: 'Spacer World', color: '#ee8844', size: 3,
+    // 2 parsecs (~0.07 units) from Solaria — the closest Spacer world pair. Offset slightly for visibility.
+    gx: 405, gy: 0, gz: 303,
+    meta: 'Spacer World · 2 parsecs from Solaria · Parent Colony of Solaria',
+    desc: 'Formed with Solaria the closest pair of Spacer worlds — only 2 parsecs apart. Nexon was the parent colony from which Solaria was settled, originally as summer homes for Nexon\'s inhabitants around 4270 AD.',
+    books: [
+      { title: 'The Naked Sun', text: 'Referenced as Solaria\'s nearest neighbor and origin colony. Solaria\'s extreme isolation is all the more striking given that Nexon — a comparatively normal Spacer society — was right next door.' },
+    ]
+  },
+  {
+    id: 'euterpe', name: 'Euterpe',
+    zone: 'Spacer World', color: '#ee8844', size: 3,
+    // Spacer tourist world — placed in Spacer cluster spread for visibility.
+    gx: 385, gy: 5, gz: 255,
+    meta: 'Spacer World · Tourist Destination · Named for the Muse of Music',
+    desc: 'A popular tourist destination among the Spacer worlds, famed for its exceptionally large rainforests. Has one satellite called "Gemstone" with a radius of 120 km. Named after Euterpe, the Muse of music.',
+    books: [
+      { title: 'The Naked Sun', text: 'Referenced as a vacation world visited by Gladia Delmarre with her husband. Its lush rainforests made it the resort world of the Spacer civilization — the anti-Solaria, where nature dominated instead of empty estates.' },
+    ]
+  },
+  {
+    id: 'elsevere', name: 'Elsevere',
+    zone: 'Spacer World', color: '#ee8844', size: 3,
+    // Early Spacer settlement — planetoid, placed in Spacer cluster.
+    gx: 358, gy: -4, gz: 288,
+    meta: 'Spacer Planetoid · Early Settlement · Caste Society',
+    desc: 'A planetoid rather than a full planet, settled by around 2500 AD — one of the earliest Spacer colonies. Housed an idiosyncratic caste society of approximately 30,000 people.',
+    books: [
+      { title: 'Robot Dreams', text: 'Elsevere appears in the short story "The Bicentennial Man." Its rigid social hierarchy represents an early experiment in Spacer civilization — before the pattern of low-population, robot-dependent worlds fully crystallized.' },
+    ]
+  },
+  {
+    id: 'inferno', name: 'Inferno',
+    zone: 'Spacer World', color: '#ee8844', size: 4,
+    // Spacer world from Caliban trilogy — ecological crisis forced Spacer-Settler merger.
+    gx: 395, gy: -4, gz: 265,
+    meta: 'Spacer World · Ecological Crisis · Spacer-Settler Merger',
+    desc: 'A Spacer world that suffered catastrophic ecological deterioration. Unable to maintain their world alone, the Spacers of Inferno accepted Settler help — leading to the only known merger of Spacer and Settler cultures. Site of the "New Law Robots" experiment.',
+    books: [
+      { title: 'Caliban', text: 'Inferno\'s ecological crisis forces its Spacers to abandon cherished cultural norms. The creation of "No Law" and "New Law" robots — challenging the Three Laws themselves — represents the most radical social experiment in the Spacer worlds. By the 5030s, Spacer and Settler communities had merged into a single culture.' },
+    ]
+  },
+  // ═══════════════════════════════════════════════════════════════════
+  // FOUNDATION-ERA PLANETS (additional)
+  // ═══════════════════════════════════════════════════════════════════
+  {
+    id: 'haven', name: 'Haven',
+    zone: 'Outer Rim — Extreme Periphery', color: '#44dd88', size: 4,
+    // "Only planet of an only sun of a Galactic Sector that trailed raggedly off into intergalactic vacuum."
+    // Independent Traders, Foundation side, extreme periphery. Different direction from Terminus cluster.
+    gx: -420, gy: -5, gz: 220,
+    meta: 'Independent Traders · Extreme Periphery · Red Dwarf System · Toran Darell\'s Homeworld',
+    desc: 'A barren, cave-dwelling world orbiting a lone red dwarf star at the galaxy\'s very edge — "trailing raggedly off into intergalactic vacuum." Capital of the Association of Independent Trading Worlds. Most cities were underground.',
+    books: [
+      { title: 'Foundation and Empire', text: 'Haven is home to the Independent Traders who resist Foundation taxation. Toran Darell brings his new wife Bayta here as the Mule\'s war begins. After the Foundation falls, Haven leads the last resistance — but is besieged within months. Captain Han Pritcher called it "a rat hole in space." Its fall completes the Mule\'s conquest.' },
+    ]
+  },
+  {
+    id: 'tazenda', name: 'Tazenda',
+    zone: 'Mid-Galaxy — Empire Side', color: '#4488ff', size: 4,
+    // "Fully a third of the way towards the center." Argued to be "Star's End" from Trantor's perspective.
+    // ~330 units from center, in a different sector from Terminus.
+    gx: 180, gy: -3, gz: -280,
+    meta: 'Oligarchy of 27 Worlds · False "Star\'s End" · Destroyed by the Mule',
+    desc: 'Capital of an oligarchy ruling 27 agricultural worlds. Roughly a third of the way from the periphery toward the galactic center. The Mule believed it was the Second Foundation — because its name could be parsed as "Star\'s End" from a Trantor-centric orientation.',
+    books: [
+      { title: 'Second Foundation', text: 'Bail Channis leads Han Pritcher to Tazenda, arguing it must be the Second Foundation. The Mule destroys it — but Tazenda was a decoy. The First Speaker reveals the Second Foundation was never here. Tazenda\'s quiet, unremarkable existence made it the perfect false lead: close enough to "Star\'s End" to be plausible, insignificant enough that no one would look beyond it.' },
+    ]
+  },
+  {
+    id: 'rossem', name: 'Rossem',
+    zone: 'Mid-Galaxy — Empire Side', color: '#4488ff', size: 3,
+    // Subject world of Tazenda, nearby. Exceptionally cold, used as political prison.
+    gx: 185, gy: 0, gz: -274,
+    meta: 'Tazenda Subject World · Former Imperial Prison · Frozen Wasteland',
+    desc: 'An exceptionally cold, barren world — population confined to equatorial regions. During the Empire it served as a political prison. After the Fall, it was conquered by the Oligarchy of Tazenda and taxed in foodstuffs.',
+    books: [
+      { title: 'Second Foundation', text: 'The Mule\'s agents Channis and Pritcher land on Rossem during their search for the Second Foundation. The confrontation between the Mule and the First Speaker takes place here — not on Tazenda. The First Speaker defeats the Mule by altering his emotional patterns, ending his threat to the Seldon Plan forever.' },
+    ]
+  },
+  {
+    id: 'wanda', name: 'Wanda',
+    zone: 'Mid-Galaxy — Empire Side', color: '#4488ff', size: 3,
+    // Bel Riose's staging planet. Between Siwenna and core, Empire side.
+    gx: 310, gy: 1, gz: -180,
+    meta: 'Imperial Military Staging World · Bel Riose\'s Headquarters',
+    desc: 'Temporary headquarters for the navy of General Bel Riose during the war between the Empire and the Foundation. Prisoners Ducem Barr and Lathan Devers were held here before their escape to Trantor.',
+    books: [
+      { title: 'Foundation and Empire', text: 'Riose launches his offensive from Wanda, the last great military campaign of the Empire. Lord Brodrig arrives as the Emperor\'s envoy. Devers\' ship is impounded here. The planet is a symbol of the Empire\'s remaining military capability — impressive but ultimately irrelevant against the forces of historical inevitability.' },
     ]
   },
 ];
