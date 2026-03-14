@@ -255,6 +255,18 @@ canvas.addEventListener('click', e => {
   else deselectPlanet();
 });
 
+function projectAtRotation(gx, gy, gz, rX, rY, s) {
+  const cosY = Math.cos(rY), sinY = Math.sin(rY);
+  const x1 = gx * cosY - gz * sinY;
+  const z1 = gx * sinY + gz * cosY;
+  const cosX = Math.cos(rX), sinX = Math.sin(rX);
+  const y2 = gy * cosX - z1 * sinX;
+  const z2 = gy * sinX + z1 * cosX;
+  const fov = 900 + z2 * 0.3;
+  const depth = fov / (fov + z2 * 0.5);
+  return { sx: CX + x1 * depth * s, sy: CY + y2 * depth * s };
+}
+
 function selectPlanet(p) {
   selectedPlanet = p;
   autoRotating = false;
@@ -263,8 +275,14 @@ function selectPlanet(p) {
   targetRotY = rotY + diff;
   targetRotX = MAP.TILT_ON_SELECT;
   targetScale = MAP.ZOOM_ON_SELECT;
-  targetCamOffset.x = -180;
-  targetCamOffset.y = 0;
+  const proj = projectAtRotation(p.gx, p.gy, p.gz, targetRotX, targetRotY, targetScale);
+  if (window.innerWidth <= 600) {
+    targetCamOffset.x = 0;
+    targetCamOffset.y = H * 0.25 - proj.sy;
+  } else {
+    targetCamOffset.x = (CX - 180) - proj.sx;
+    targetCamOffset.y = CY - proj.sy;
+  }
   openPanel(p);
 }
 
