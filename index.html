@@ -5,12 +5,100 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Foundation Universe — Galactic Cartography</title>
+  <meta name="description"
+    content="Interactive 3D galactic cartography of Isaac Asimov's Foundation universe with major planets, sectors, lore panels, and navigable planet details.">
+  <link rel="canonical" href="https://foundation-map.cc/">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Foundation Universe — Galactic Cartography">
+  <meta property="og:description"
+    content="Interactive 3D galactic cartography of Isaac Asimov's Foundation universe with major planets, sectors, lore panels, and navigable planet details.">
+  <meta property="og:url" content="https://foundation-map.cc/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Foundation Universe — Galactic Cartography">
+  <meta name="twitter:description"
+    content="Interactive 3D galactic cartography of Isaac Asimov's Foundation universe with major planets, sectors, lore panels, and navigable planet details.">
   <link rel="stylesheet" href="styles.css">
+  <style>
+    .seo-offscreen {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://foundation-map.cc/#website",
+        "url": "https://foundation-map.cc/",
+        "name": "Foundation Universe — Galactic Cartography"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://foundation-map.cc/#webpage",
+        "url": "https://foundation-map.cc/",
+        "name": "Foundation Universe — Galactic Cartography",
+        "isPartOf": {
+          "@id": "https://foundation-map.cc/#website"
+        },
+        "description": "Interactive 3D galactic cartography of Isaac Asimov's Foundation universe with major planets, sectors, lore panels, and navigable planet details."
+      },
+      {
+        "@type": "CreativeWork",
+        "@id": "https://foundation-map.cc/#map",
+        "name": "Foundation Universe — Galactic Cartography",
+        "creator": {
+          "@type": "Person",
+          "name": "Vladyslav Neichev"
+        },
+        "about": [
+          {
+            "@type": "BookSeries",
+            "name": "Foundation series",
+            "author": {
+              "@type": "Person",
+              "name": "Isaac Asimov"
+            }
+          },
+          {
+            "@type": "Thing",
+            "name": "Foundation universe"
+          },
+          {
+            "@type": "Thing",
+            "name": "Galactic cartography"
+          },
+          {
+            "@type": "Thing",
+            "name": "Foundation and Earth era"
+          },
+          {
+            "@type": "Thing",
+            "name": "major planets and sectors"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 
 <body>
 
-  <canvas id="canvas"></canvas>
+  <canvas id="canvas" aria-label="Interactive 3D galactic map of Isaac Asimov's Foundation universe"></canvas>
+  <div class="seo-offscreen">
+    Interactive 3D galactic cartography of Isaac Asimov's Foundation universe with selectable planets, lore panels,
+    sector groupings, and Foundation and Earth era map navigation.
+  </div>
   <div id="scanlines"></div>
   <div id="vignette"></div>
 
@@ -21,7 +109,44 @@
 
   <div id="legend"></div>
 
-  <div id="footer">Based on Isaac Asimov Foundation novels &nbsp;/&nbsp; Made by Vladyslav Neichev</div>
+  <div id="footer">Based on <a href="https://en.wikipedia.org/wiki/Isaac_Asimov" target="_blank"
+      rel="noopener noreferrer">Isaac Asimov</a> Foundation novels &nbsp;/&nbsp; Made by <a
+      href="https://neichev.me/index.html" target="_blank" rel="noopener noreferrer">Vladyslav Neichev</a></div>
+
+  <main id="seo-content" class="seo-offscreen">
+    <h1>Isaac Asimov Foundation Map</h1>
+    <p>
+      Foundation Universe — Galactic Cartography is an interactive 3D map based on Isaac Asimov Foundation novels.
+      It presents a galactic view of planets, sectors, and relationships across the Foundation universe.
+    </p>
+    <p>
+      The interface supports drag to rotate, scroll to zoom, and click planet for details.
+      Planet selections open an information panel with overview text and book references.
+    </p>
+    <section>
+      <h2>Isaac Asimov Foundation Map</h2>
+      <p>
+        The map groups locations into zone categories including Galactic Core and Imperial Ruins, Foundation Federation,
+        Independent and Other Sectors, Spacer Worlds, Gaia and Galaxia, and Earth and Lost Origin.
+      </p>
+    </section>
+    <section>
+      <h2>Foundation and Earth era galactic cartography</h2>
+      <p>
+        The legend and planet presentation focus on the Foundation and Earth era and on major planets shown inside the
+        interactive map.
+        Users can explore sector placement, hover labels, selection states, and lore entries connected to the novels.
+      </p>
+    </section>
+    <section>
+      <h2>Isaac Asimov Foundation universe reference</h2>
+      <p>
+        This page is a Foundation universe reference and interactive Foundation galaxy map created by Vladyslav Neichev.
+        It is intended for readers looking for an Isaac Asimov Foundation map, Foundation planets, and galactic
+        cartography across the novels.
+      </p>
+    </section>
+  </main>
 
   <div id="controls-hint">
     <div class="hint-line">← DRAG TO ROTATE →</div>
@@ -41,6 +166,13 @@
     </div>
     <div id="panel-body"></div>
   </div>
+
+  <noscript>
+    <div class="seo-offscreen">
+      This page contains an interactive galactic cartography view of Isaac Asimov's Foundation universe.
+      JavaScript is required to render the 3D map, planet interactions, legend, and information panel.
+    </div>
+  </noscript>
 
   <script src="dictionary.js"></script>
   <script src="config.js"></script>

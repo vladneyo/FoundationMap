@@ -124,6 +124,19 @@ body {
   white-space: nowrap;
 }
 
+#footer a {
+  pointer-events: auto;
+  color: var(--gold);
+  text-decoration: none;
+  text-shadow: 0 0 20px rgba(200, 168, 75, 0.55);
+}
+
+#footer a:hover,
+#footer a:focus-visible {
+  color: var(--gold-bright);
+  text-shadow: 0 0 28px rgba(240, 204, 102, 0.75);
+}
+
 /* ─── Controls hint ──────────────────────────────────── */
 #controls-hint {
   position: fixed;
